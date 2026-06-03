@@ -1,0 +1,14 @@
+[Unit]
+Description=Mirror fb0 to fb1 for ST7796S display
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pi/mirror_display.py
+Restart=always
+RestartSec=3
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
